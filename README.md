@@ -20,7 +20,7 @@ Para quitar las capturas, el logotipo y el vídeo de un cliente, pon `mostrarMar
 
 Vercel detecta Astro y aplica las cabeceras de seguridad de `vercel.json`. Con un dominio propio, añade la variable `SITE_URL` con la dirección completa.
 
-`redireccion-github-pages/` contiene la página que lleva de la dirección antigua a la nueva.
+`redireccion-github-pages/` contiene lo que hay en la rama `gh-pages`: la página que lleva de la dirección antigua a la nueva y un `vercel.json` para que Vercel no intente publicar esa rama.
 
 Las tipografías Anybody y Hanken Grotesk tienen licencia SIL OFL; está junto a ellas en `src/assets/fuentes/`.
 
