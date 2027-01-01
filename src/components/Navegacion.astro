@@ -1,0 +1,44 @@
+---
+import { persona } from '../datos';
+import Logo from './Logo.astro';
+---
+<header class="barra">
+  <a href="/" class="marca" aria-label={`${persona.nombre}, inicio`}>
+    <Logo class="h-7 w-auto sm:h-8" />
+    <span class="nombre">{persona.nombre}</span>
+  </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="/#proyects">Proyectos</a></li>
+      <li><a href="/#about">Sobre mí</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="tema" data-cambiar-tema aria-label="Cambiar entre tema claro y oscuro">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+  </button>
+</header>
+
+<style>
+  .barra {
+    position: fixed; z-index: 10; top: 0.75rem; left: 50%; translate: -50% 0;
+    display: flex; align-items: center; gap: 0.25rem;
+    width: min(100% - 1.5rem, 82rem); padding: 0.35rem 0.4rem 0.35rem 1rem;
+    border-radius: 999px; background: var(--vidrio);
+    backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+  .marca { display: flex; align-items: center; gap: 0.8rem; margin-right: auto; padding-block: 0.4rem; }
+  .nombre { font-weight: 640; }
+  ul { display: flex; }
+  nav a { display: flex; align-items: center; min-height: 2.75rem; padding-inline: 0.9rem; font-size: 1rem; font-weight: 540; white-space: nowrap; text-underline-offset: 0.35em; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .tema { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; transition: rotate 0.3s; }
+  .tema:hover { rotate: 180deg; }
+  html:not(.js) .tema { display: none; }
+  @media (max-width: 40rem) {
+    .barra { padding-left: 0.8rem; }
+    .nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    nav a { padding-inline: 0.45rem; font-size: 0.92rem; }
+  }
+</style>

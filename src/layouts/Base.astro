@@ -1,0 +1,60 @@
+---
+import anybody from '../assets/fuentes/anybody.woff2?url';
+import hanken from '../assets/fuentes/hanken-grotesk.woff2?url';
+import Navegacion from '../components/Navegacion.astro';
+import { persona } from '../datos';
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+  indexar?: boolean;
+}
+const { titulo, descripcion, imagen = '/compartir.jpg', indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const foto = new URL(imagen, Astro.site).href;
+const ficha = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: persona.nombre,
+  jobTitle: 'Desarrollador web',
+  url: new URL('/', Astro.site).href,
+  email: `mailto:${persona.correo}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
+  sameAs: [persona.linkedin, persona.github],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexar ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    <link rel="preload" href={anybody} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
+    <script is:inline src="/tema.js"></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#d6dbdf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14181b" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={foto} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ficha)} />
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-24 focus:left-6 focus:z-20 focus:bg-tinta focus:px-5 focus:py-3 focus:text-fondo">Saltar al contenido</a>
+    <Navegacion />
+    <main id="contenido" tabindex="-1" class="outline-none"><slot /></main>
+    <script>import '../scripts/pagina';</script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import foto from '../assets/denis-diaz.webp';
+import Cliente from '../components/Cliente.astro';
+import Portada from '../components/Portada.astro';
+import Propio from '../components/Propio.astro';
+import { persona, tecnologias } from '../datos';
+import Base from '../layouts/Base.astro';
+
+const todos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const clientes = todos.filter((p) => p.data.tipo === 'cliente');
+const propios = todos.filter((p) => p.data.tipo === 'propio');
+---
+<Base titulo="Denis Díaz, juegos y webs para eventos" descripcion="Desarrollador web en Madrid. Hago juegos con pulsador, ruletas de premios y controles de acceso que se han usado en eventos de Sprinter, Correos, Carrefour y La Séptima.">
+  <Portada />
+
+  <section id="proyects" aria-labelledby="clientes" class="ancho pt-24 lg:pt-32">
+    <h2 id="clientes" class="titulo-seccion">Para clientes</h2>
+    <p class="mt-5 max-w-[36rem] text-xl">Juegos y herramientas que ya han pasado por un evento real, con gente delante.</p>
+    <div class="mt-14 grid gap-24 lg:mt-0 lg:gap-0">
+      {clientes.map((p) => <Cliente proyecto={p} />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="propios" class="ancho pt-28 lg:pt-16">
+    <h2 id="propios" class="titulo-seccion">Proyectos propios</h2>
+    <ul class="mt-10 border-b border-linea lg:mt-14">
+      {propios.map((p) => <Propio proyecto={p} />)}
+    </ul>
+  </section>
+
+  <section id="about" aria-labelledby="sobre" class="ancho grid items-start gap-10 pt-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-[6vw] lg:pt-44">
+    <Picture src={foto} alt="Denis Díaz, con camisa azul clara, delante de una pared de hiedra." formats={['avif']} fallbackFormat="webp" widths={[360, 560, 860]} sizes="(max-width: 64rem) 92vw, 430px" loading="lazy" class="foto" />
+    <div>
+      <h2 id="sobre" class="titulo-seccion">Sobre mí</h2>
+      <div class="mt-8 grid max-w-[38rem] gap-5 text-xl leading-relaxed">
+        <p>Programo desde 2023. Me formé en 4Geeks Academy y después participé en el training de Igrowker, en el backend de una aplicación para un cliente real. Éramos un equipo de más de 20 personas.</p>
+        <p>También trabajo en producción de eventos. Conozco los dos lados, el programa y el montaje.</p>
+      </div>
+      <h3 id="technologies" class="mt-14 text-2xl">Con qué trabajo</h3>
+      <dl class="mt-5 grid max-w-[44rem]">
+        {tecnologias.map(({ grupo, lista }) => (
+          <div class="grid gap-x-8 border-t border-linea py-3 sm:grid-cols-[12rem_1fr]">
+            <dt class="font-semibold">{grupo}</dt>
+            <dd class="text-suave">{lista}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="contacto-titulo" class="ancho pt-28 pb-16 lg:pt-44">
+    <h2 id="contacto-titulo" class="titulo-seccion">Cuéntame qué necesitas</h2>
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+      <a href={`mailto:${persona.correo}`} class="enlace text-[clamp(1.2rem,4.6vw,2.5rem)]">{persona.correo}</a>
+      <button type="button" class="accion solo-js" data-copiar={persona.correo}>Copiar correo</button>
+      <p role="status" data-copiado></p>
+    </div>
+    <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-2 border-t border-linea pt-6">
+      {[['LinkedIn', persona.linkedin], ['GitHub', persona.github], ['Currículum', persona.cv]].map(([texto, url]) => (
+        <li><a class="enlace inline-block" href={url} target="_blank" rel="noopener noreferrer">{texto}<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  html:not(.js) .solo-js { display: none; }
+</style>

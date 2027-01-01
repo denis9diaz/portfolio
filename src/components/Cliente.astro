@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+interface Props { proyecto: CollectionEntry<'proyectos'> }
+const { id, data } = Astro.props.proyecto;
+if (data.tipo !== 'cliente') throw new Error(`${id} no es un proyecto de cliente`);
+const ver = data.mostrarMarca;
+---
+<article class="cliente">
+  <div class="marco">
+    <div class="medio" data-ficha={id} data-video={ver ? data.video?.src : undefined}>
+      {ver
+        ? <Picture src={data.portada.src} alt={data.portada.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600]} sizes="(max-width: 64rem) 92vw, 760px" loading="lazy" class="foto" />
+        : <p class="sin-marca" aria-hidden="true">{data.titulo}</p>}
+      {ver && data.video && <button type="button" hidden aria-label={`Pausar o reproducir el vídeo de ${data.titulo}`}>Pausar</button>}
+    </div>
+  </div>
+  <div class="texto">
+    <h3>{data.titulo}</h3>
+    <p class="para">Para {data.cliente}</p>
+    <p>{data.resumen}</p>
+    <p>{data.detalle}</p>
+    <p class="tecnica"><strong>{data.tecnica.titulo}.</strong> {data.tecnica.texto}</p>
+    <a href={`/proyectos/${id}/`} class="enlace">Ver {data.titulo} al detalle</a>
+  </div>
+</article>
+
+<style>
+  .cliente { display: grid; gap: 1.5rem; }
+  .medio { position: relative; overflow: hidden; border-radius: 0.5rem; aspect-ratio: 16 / 9; background: var(--tinta); }
+  .medio :global(.foto) { height: 100%; object-fit: cover; }
+  .medio :global(video) { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
+  .medio :global(video.listo) { opacity: 1; }
+  .medio button { position: absolute; z-index: 2; right: 0.75rem; bottom: 0.75rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: 999px; background: rgb(12 14 16 / 0.82); color: #fff; font-size: 0.95rem; font-weight: 560; }
+  .medio button:hover { background: #0c0e10; }
+  .medio button:focus-visible { outline-color: #fff; outline-offset: -5px; border-radius: 999px; }
+  .sin-marca { display: grid; place-items: center; height: 100%; padding: 1rem; color: var(--fondo); font: 800 clamp(2rem, 6vw, 5rem) / 1 var(--font-titular); text-align: center; }
+  h3 { font-size: clamp(2.1rem, 4.2vw, 3.6rem); }
+  .para { margin-top: 0.5rem; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 560; color: var(--suave); }
+  .para + p { margin-top: 1.5rem; }
+  .texto p + p:not(.para) { margin-top: 1.1rem; }
+  .texto .enlace { display: inline-block; margin-top: 1.25rem; }
+
+  @media (min-width: 64rem) {
+    .cliente { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 6vw; }
+    .marco { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
+    .medio { width: 100%; }
+    /* La imagen espera quieta mientras pasa el texto. */
+    .texto { padding-block: 32svh 20svh; }
+    .texto p + p:not(.para) { margin-top: 12svh; }
+    .para + p { margin-top: 2rem !important; }
+    .texto .enlace { margin-top: 2rem; }
+  }
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .cliente { view-timeline: --paso; }
+      .medio { animation: abrir linear both; animation-timeline: --paso; animation-range: entry 35% entry 100%; }
+    }
+  }
+  @keyframes abrir { from { clip-path: inset(16% 14% round 0.5rem); } to { clip-path: inset(0 round 0.5rem); } }
+</style>

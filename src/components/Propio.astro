@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+interface Props { proyecto: CollectionEntry<'proyectos'> }
+const { data } = Astro.props.proyecto;
+if (data.tipo !== 'propio') throw new Error(`${data.titulo} no es un proyecto propio`);
+---
+<li class="fila">
+  <h3>{data.titulo}</h3>
+  <div class="texto">
+    <p>{data.estado && <strong>{data.estado}.{' '}</strong>}{data.resumen}</p>
+    <p class="con">{data.tecnologias.join(', ')}</p>
+    {data.enlaces.length > 0 && (
+      <p class="enlaces">{data.enlaces.map((e) => <a class="enlace" href={e.url} target="_blank" rel="noopener noreferrer">{e.texto}<span class="sr-only"> (se abre en otra pestaña)</span></a>)}</p>
+    )}
+  </div>
+  <Picture src={data.portada.src} alt={data.portada.alt} formats={['avif']} fallbackFormat="webp" widths={[280, 440, 760]} sizes="(max-width: 48rem) 92vw, 220px" loading="lazy" class="foto" />
+</li>
+
+<style>
+  .fila { display: grid; gap: 1rem; padding-block: 1.75rem; border-top: 1px solid var(--linea); }
+  h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-stretch: 90%; transition: font-stretch 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); }
+  .con { margin-top: 0.4rem; font-size: 1rem; color: var(--suave); }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.6rem; font-size: 1rem; }
+  .fila :global(.foto) { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  @media (min-width: 48rem) {
+    .fila { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 13.75rem; gap: 2.5rem; align-items: start; }
+    .fila:hover h3 { font-stretch: 122%; }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getImage, Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const lista = (await getCollection('proyectos', (p) => p.data.tipo === 'cliente')).sort((a, b) => a.data.orden - b.data.orden);
+  return lista.map((proyecto, i) => ({
+    params: { id: proyecto.id },
+    props: { proyecto, siguiente: lista[(i + 1) % lista.length]! },
+  }));
+}
+interface Props { proyecto: CollectionEntry<'proyectos'>; siguiente: CollectionEntry<'proyectos'> }
+const { proyecto: { data }, siguiente } = Astro.props;
+if (data.tipo !== 'cliente') throw new Error('Solo los proyectos de clientes tienen página');
+const ver = data.mostrarMarca;
+const compartir = ver ? (await getImage({ src: data.portada.src, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src : undefined;
+const previa = ver ? (await getImage({ src: (data.capturas[0] ?? data.portada).src, width: 1200, format: 'webp' })).src : undefined;
+---
+<Base titulo={`${data.titulo}, para ${data.cliente} | Denis Díaz`} descripcion={data.resumen} {...(compartir && { imagen: compartir })}>
+  <article class="ancho pt-32 lg:pt-40">
+    <h1 class="titulo">{data.titulo}</h1>
+    <p class="mt-4 text-2xl font-semibold text-suave lg:text-3xl">Para {data.cliente}{data.atraves && `, con ${data.atraves}`}</p>
+    {ver && <Picture src={data.portada.src} alt={data.portada.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600, 1920]} sizes="(max-width: 84rem) 94vw, 1312px" loading="eager" fetchpriority="high" class="foto cabecera" />}
+
+    <div class="cuerpo">
+      <section>
+        <h2>Qué hacía falta</h2>
+        <div><p>{data.necesitaba}</p></div>
+      </section>
+      <section>
+        <h2>Cómo lo resolví</h2>
+        <div>{data.solucion.map((t) => <p>{t}</p>)}</div>
+      </section>
+      <section>
+        <h2>{data.tecnica.titulo}</h2>
+        <div><p>{data.tecnica.texto}</p></div>
+      </section>
+      <section>
+        <h2>Hecho con</h2>
+        <div><p>{data.tecnologias.join(', ')}</p></div>
+      </section>
+    </div>
+
+    {ver && (data.capturas.length > 0 || data.video) && (
+      <div class="galeria">
+        {data.video && (
+          <figure class="ancha">
+            <video src={data.video.src} poster={previa} controls muted playsinline preload="none" width="1280" height="720" class="foto" aria-label={data.video.descripcion}></video>
+            <figcaption>{data.video.descripcion} Sin sonido.</figcaption>
+          </figure>
+        )}
+        {data.capturas.slice(data.video ? 1 : 0).map((c) => <Picture src={c.src} alt={c.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 48rem) 94vw, 640px" loading="lazy" class="foto" />)}
+      </div>
+    )}
+
+    <nav aria-label="Más proyectos" class="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-linea py-10 lg:mt-36">
+      <a class="enlace text-xl" href={`/proyectos/${siguiente.id}/`}>Siguiente proyecto: {siguiente.data.titulo}</a>
+      <a class="accion" href="/#contacto">Escríbeme</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .titulo { font-size: clamp(2.6rem, 9vw, 8rem); font-stretch: 130%; line-height: 0.95; }
+  .cabecera { margin-top: 2.5rem; view-transition-name: foto; }
+  .cuerpo { margin-top: 3.5rem; }
+  .cuerpo section { display: grid; gap: 1rem; padding-block: 2rem; border-top: 1px solid var(--linea); }
+  .cuerpo h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .cuerpo p { max-width: 40rem; font-size: 1.2rem; }
+  .cuerpo p + p { margin-top: 1rem; }
+  .galeria { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+  figcaption { margin-top: 0.6rem; font-size: 1rem; color: var(--suave); }
+  @media (min-width: 48rem) {
+    .cuerpo section { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 6vw; }
+    .galeria { grid-template-columns: 1fr 1fr; }
+  }
+</style>
