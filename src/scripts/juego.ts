@@ -132,6 +132,7 @@ pieza('[data-otra]').addEventListener('click', () => {
 });
 function salir() {
   pasar('reposo');
+  pintar(META);
   frase.textContent = anuncio.textContent = '';
   boton.focus({ preventScroll: true });
 }

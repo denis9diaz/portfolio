@@ -8,10 +8,8 @@ const pulsado = await getImage({ src: hundido, width: 900, format: 'webp' });
 ---
 <section class="portada" data-juego data-estado="reposo" aria-labelledby="titular">
   <div class="escenario">
-    <span class="letra" aria-hidden="true">D</span>
-
     <div class="marcador">
-      <p class="crono" aria-hidden="true" data-crono><i>0</i><b>,</b><i>0</i><i>0</i></p>
+      <p class="crono" aria-hidden="true" data-crono><i>7</i><b>,</b><i>0</i><i>0</i></p>
       <p class="frase" data-frase></p>
     </div>
 
@@ -23,10 +21,10 @@ const pulsado = await getImage({ src: hundido, width: 900, format: 'webp' });
   </div>
 
   <div class="datos ancho">
-    <h1 id="titular">Juegos y webs que funcionan el día del evento</h1>
+    <h1 id="titular">Hago juegos y webs para marcas</h1>
     <p id="pista" class="pista">Púlsalo, cuenta siete segundos y vuelve a pulsar.</p>
     <div class="quien">
-      <p>Soy Denis Díaz, desarrollador web en Madrid. Hago juegos y aplicaciones que se usan en eventos de marcas conocidas.</p>
+      <p>Soy Denis Díaz, desarrollador web en Madrid. Sprinter, Correos, Carrefour y La Séptima han usado mi trabajo en sus eventos.</p>
       <a href="#proyects" class="accion">Ver los proyectos</a>
     </div>
   </div>
@@ -51,22 +49,17 @@ const pulsado = await getImage({ src: hundido, width: 900, format: 'webp' });
   .escenario { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; }
   .escenario > * { grid-area: 1 / 1; }
 
-  .letra, .crono { font-family: var(--font-titular); font-weight: 860; line-height: 0.7; user-select: none; }
-  .letra {
-    translate: 0 -5svh; font-size: min(76svh, 62vw); font-stretch: 150%; color: var(--letra);
-    transition: font-stretch 0.45s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.25s 0.15s, scale 0.45s cubic-bezier(0.7, 0, 0.2, 1);
-  }
-
-  .marcador { align-self: start; z-index: 1; display: grid; justify-items: center; gap: clamp(1rem, 3svh, 2rem); margin-top: clamp(6rem, 15svh, 9rem); text-align: center; pointer-events: none; }
+  /* En reposo el marcador enseña la meta, siete segundos, y el pulsador se apoya delante. */
+  .marcador { align-self: start; display: grid; justify-items: center; gap: clamp(1rem, 3svh, 2rem); margin-top: clamp(6rem, 15svh, 9rem); text-align: center; pointer-events: none; }
   .crono {
-    display: flex; margin-bottom: 0.14em; font-size: min(42svh, 31vw); font-stretch: 50%; opacity: 0; scale: 0.5 1;
-    transition: font-stretch 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), scale 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.15s;
+    display: flex; margin-bottom: 0.14em; font: 860 min(42svh, 31vw) / 0.7 var(--font-titular); font-stretch: 122%; color: var(--letra); user-select: none;
+    transition: font-stretch 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), color 0.2s;
   }
   .crono i { width: 0.84em; font-style: normal; font-feature-settings: 'tnum'; text-align: center; }
   .crono b { width: 0.32em; font-weight: inherit; }
   .frase { min-height: 1.3em; padding-inline: 1.25rem; font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 560; line-height: 1.25; opacity: 0; }
 
-  .objeto { position: relative; width: var(--lado); aspect-ratio: 1; translate: 0 -5svh; filter: brightness(var(--luz)); transition: translate 0.5s cubic-bezier(0.3, 1, 0.3, 1), scale 0.5s cubic-bezier(0.3, 1, 0.3, 1); }
+  .objeto { position: relative; width: var(--lado); aspect-ratio: 1; translate: 0 7svh; filter: brightness(var(--luz)); transition: translate 0.5s cubic-bezier(0.3, 1, 0.3, 1), scale 0.5s cubic-bezier(0.3, 1, 0.3, 1); }
   .objeto :global(.fija), .objeto canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .objeto canvas { visibility: hidden; }
   .portada[data-3d] canvas { visibility: visible; }
@@ -84,8 +77,8 @@ const pulsado = await getImage({ src: hundido, width: 900, format: 'webp' });
   .despues[hidden] { display: none; }
 
   .portada:not([data-estado='reposo']) {
-    .letra { font-stretch: 50%; opacity: 0; scale: 0.5 1; }
-    .crono { font-stretch: 112%; opacity: 1; scale: 1; }
+    .marcador { z-index: 1; }
+    .crono { font-stretch: 112%; color: var(--tinta); }
     .frase { opacity: 1; }
     .objeto { translate: 0 22svh; scale: 0.66; }
     .datos { opacity: 0; visibility: hidden; }
@@ -100,8 +93,7 @@ const pulsado = await getImage({ src: hundido, width: 900, format: 'webp' });
     .quien { justify-self: start; max-width: 34rem; gap: 1rem; }
     h1 { font-size: clamp(1.75rem, 7.4vw, 3rem); max-width: 12em; }
     .escenario { bottom: 15rem; }
-    .letra { translate: none; font-size: min(56svh, 82vw); }
-    .objeto { --lado: min(58svh, 96vw); translate: none; }
+    .objeto { --lado: min(58svh, 96vw); translate: 0 5svh; }
     .portada:not([data-estado='reposo']) .objeto { translate: 0 19svh; scale: 0.74; }
   }
   @media (max-height: 34rem) and (min-aspect-ratio: 1/1) {

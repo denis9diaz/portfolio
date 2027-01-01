@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Para actualizar el CV: cambia los textos, ábrelo en Chrome, imprime en PDF (A4, sin márgenes ni
+     encabezados, con gráficos de fondo) y guárdalo como public/denis-diaz-cv.pdf -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Denis Díaz, Full Stack Developer</title>
+<style>
+  @font-face { font-family: Titular; src: url('../src/assets/fuentes/anybody.woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+  @font-face { font-family: Texto; src: url('../src/assets/fuentes/hanken-grotesk.woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 0; }
+  :root { --tinta: #13171a; --suave: #474f56; --azul: #1261b5; --linea: #c6ccd1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 210mm; height: 297mm; padding: 13mm 14mm 11mm; background: #fff; color: var(--tinta); font: 400 9.5pt/1.42 Texto, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2 { font-family: Titular, sans-serif; text-transform: uppercase; }
+  h1 { font-size: 27pt; font-weight: 800; font-stretch: 115%; line-height: 1; }
+  .puesto { margin-top: 1.5mm; color: var(--azul); font-size: 13pt; font-weight: 650; }
+  .contacto { display: flex; flex-wrap: wrap; gap: 1mm 6mm; margin-top: 2.5mm; list-style: none; font-weight: 600; }
+  .contacto a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--linea); }
+  main { display: grid; grid-template-columns: 1fr 55mm; gap: 9mm; margin-top: 6mm; }
+  section + section { margin-top: 5mm; }
+  h2 { padding-bottom: 1mm; margin-bottom: 2.2mm; border-bottom: 0.7mm solid var(--tinta); font-size: 12.5pt; font-weight: 750; font-stretch: 105%; line-height: 1.1; }
+  article + article { margin-top: 2.6mm; padding-top: 2.6mm; border-top: 0.25mm solid var(--linea); }
+  h3 { font-size: 11pt; font-weight: 600; line-height: 1.25; }
+  .linea { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .donde { color: var(--azul); font-weight: 680; }
+  .fecha { color: var(--suave); white-space: nowrap; }
+  article p + ul, article p + p { margin-top: 0.8mm; }
+  article ul { padding-left: 4mm; }
+  li::marker { color: var(--suave); }
+  b { font-weight: 680; }
+  p, li, dd { text-wrap: pretty; }
+  dt { margin-top: 2.4mm; color: var(--azul); font-weight: 650; }
+  dt:first-child { margin-top: 0; }
+  .idiomas { list-style: none; }
+  .idiomas li { display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Denis Díaz</h1>
+  <p class="puesto">Full Stack Developer</p>
+  <ul class="contacto">
+    <li>Madrid, España</li>
+    <li><a href="mailto:denis9diaz@hotmail.com">denis9diaz@hotmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/denis-diaz-romero/">linkedin.com/in/denis-diaz-romero</a></li>
+    <li><a href="https://github.com/denis9diaz">github.com/denis9diaz</a></li>
+  </ul>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Perfil</h2>
+      <p>Desarrollador Full Stack con experiencia en <b>JavaScript, TypeScript, React, Next.js, Astro, Python, Django y PostgreSQL</b>. Hago webs, aplicaciones y juegos para eventos de marcas. Resolutivo y adaptable, con facilidad para trabajar en equipo.</p>
+    </section>
+    <section>
+      <h2>Experiencia</h2>
+      <article>
+        <h3>Desarrollo de juegos y aplicaciones para eventos</h3>
+        <p class="linea"><span class="donde">Proyectos con Medeland Events</span><span class="fecha">2026 - Actualidad, Madrid</span></p>
+        <ul>
+          <li><b>Sprinter:</b> juego de stand con pulsador físico. Hay que parar el cronómetro en siete segundos exactos. Funciona sin conexión. JavaScript, HTML y CSS</li>
+          <li><b>La Séptima:</b> control de acceso con QR, del registro del invitado a la validación en la puerta con varios móviles a la vez. Next.js, TypeScript y PostgreSQL</li>
+          <li><b>Correos y Carrefour:</b> rediseño de sus ruletas de premios. JavaScript, Canvas y&nbsp;GSAP</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Full Stack Developer</h3>
+        <p class="linea"><a class="donde" href="https://www.golytick.com/">Golytick, golytick.com</a><span class="fecha">2025 - Actualidad, Madrid</span></p>
+        <p>Plataforma web propia que analiza los partidos de fútbol del día con métodos estadísticos.</p>
+        <ul>
+          <li>Back-end con <b>Python (Django)</b> y <b>PostgreSQL</b> para partidos, usuarios y suscripciones</li>
+          <li>Front-end con <b>Astro, TypeScript, React y Tailwind CSS</b>, conectado por <b>API&nbsp;REST</b></li>
+          <li>Integración de API-Football para importar ligas, equipos, cuotas y resultados</li>
+          <li>Despliegue en <b>Vercel</b> y <b>Railway</b></li>
+        </ul>
+      </article>
+      <article>
+        <h3>Full Stack Developer</h3>
+        <p class="linea"><span class="donde">Voltix</span><span class="fecha">2024 - 2025, Madrid</span></p>
+        <p>Aplicación web para identificar discrepancias en facturas eléctricas.</p>
+        <ul>
+          <li>Back-end con <b>Python (Django y FastAPI)</b> y arquitectura de microservicios</li>
+          <li>Front-end con <b>Angular, TypeScript y Bootstrap</b></li>
+          <li><b>Redis</b> como caché para mejorar el rendimiento</li>
+          <li>Equipo multidisciplinario de 20 personas, con metodología <b>Scrum</b></li>
+        </ul>
+      </article>
+    </section>
+    <section>
+      <h2>Proyectos</h2>
+      <article>
+        <p class="linea"><b>Panel personal</b><span class="fecha">2026 - Actualidad</span></p>
+        <p>Aplicación para llevar tareas, hábitos, gastos y ahorro desde el móvil y el ordenador. En desarrollo. Next.js, TypeScript, PostgreSQL y Drizzle.</p>
+      </article>
+      <article>
+        <p class="linea"><a href="https://analisis-virid.vercel.app/"><b>BetTracker</b>, analisis-virid.vercel.app</a><span class="fecha">2025 - Actualidad</span></p>
+        <p>Plataforma para registrar análisis deportivos y consultar sus estadísticas. Django, PostgreSQL, Astro, React y autenticación con JWT.</p>
+      </article>
+    </section>
+  </div>
+  <aside>
+    <section>
+      <h2>Herramientas</h2>
+      <dl>
+        <dt>Front-end</dt><dd>JavaScript, TypeScript, React, Next.js, Astro, Angular, HTML, CSS, Tailwind CSS, Bootstrap</dd>
+        <dt>Back-end</dt><dd>Python, Django, Flask, FastAPI, Next.js, API REST</dd>
+        <dt>Bases de datos</dt><dd>PostgreSQL, MySQL, Redis, Drizzle</dd>
+        <dt>Animación y juegos</dt><dd>Canvas, GSAP, Three.js</dd>
+        <dt>Pruebas y despliegue</dt><dd>Playwright, Vitest, Docker, Vercel, Railway</dd>
+        <dt>Control de versiones</dt><dd>Git, GitHub</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Educación</h2>
+      <article><h3>Full Stack Developer</h3><p class="donde">4Geeks Academy</p><p class="fecha">2023 - 2024, Madrid</p></article>
+      <article><h3>Inversor Financiero</h3><p class="donde">CML Bolsa</p><p class="fecha">2022 - 2023, Madrid</p></article>
+    </section>
+    <section>
+      <h2>Idiomas</h2>
+      <ul class="idiomas"><li><b>Español</b><span>Nativo</span></li><li><b>Inglés</b><span>Intermedio</span></li></ul>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

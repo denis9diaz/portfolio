@@ -3,7 +3,7 @@ export const persona = {
   correo: 'denis9diaz@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/denis-diaz-romero/',
   github: 'https://github.com/denis9diaz',
-  cv: 'https://drive.google.com/file/d/1xblxaRLhCr-80a47P-9qP9v83AeFdXSx/view',
+  cv: '/denis-diaz-cv.pdf',
 };
 
 export const tecnologias = [

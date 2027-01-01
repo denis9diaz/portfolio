@@ -6,7 +6,7 @@ interface Props { proyecto: CollectionEntry<'proyectos'> }
 const { data } = Astro.props.proyecto;
 if (data.tipo !== 'propio') throw new Error(`${data.titulo} no es un proyecto propio`);
 ---
-<li class="fila">
+<li class:list={['fila', { amplia: data.capturas.length }]}>
   <h3>{data.titulo}</h3>
   <div class="texto">
     <p>{data.estado && <strong>{data.estado}.{' '}</strong>}{data.resumen}</p>
@@ -15,7 +15,16 @@ if (data.tipo !== 'propio') throw new Error(`${data.titulo} no es un proyecto pr
       <p class="enlaces">{data.enlaces.map((e) => <a class="enlace" href={e.url} target="_blank" rel="noopener noreferrer">{e.texto}<span class="sr-only"> (se abre en otra pestaña)</span></a>)}</p>
     )}
   </div>
-  <Picture src={data.portada.src} alt={data.portada.alt} formats={['avif']} fallbackFormat="webp" widths={[280, 440, 760]} sizes="(max-width: 48rem) 92vw, 220px" loading="lazy" class="foto" />
+  {data.capturas.length === 0 ? (
+    <Picture src={data.portada.src} alt={data.portada.alt} formats={['avif']} fallbackFormat="webp" widths={[320, 480, 760]} sizes="(max-width: 48rem) 92vw, 320px" loading="lazy" class="foto" />
+  ) : (
+    <div class="pantallas">
+      <Picture src={data.portada.src} alt={data.portada.alt} formats={['avif']} fallbackFormat="webp" widths={[420, 820, 1400]} sizes="(max-width: 48rem) 92vw, 62vw" loading="lazy" class="foto" />
+      <div class="moviles" tabindex="0" role="group" aria-label={`${data.titulo} en el móvil`}>
+        {data.capturas.map((c) => <Picture src={c.src} alt={c.alt} formats={['avif']} fallbackFormat="webp" widths={[280, 480, 780]} sizes="(max-width: 48rem) 66vw, 18vw" loading="lazy" class="foto" />)}
+      </div>
+    </div>
+  )}
 </li>
 
 <style>
@@ -23,9 +32,16 @@ if (data.tipo !== 'propio') throw new Error(`${data.titulo} no es un proyecto pr
   h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-stretch: 90%; transition: font-stretch 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); }
   .con { margin-top: 0.4rem; font-size: 1rem; color: var(--suave); }
   .enlaces { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.6rem; font-size: 1rem; }
-  .fila :global(.foto) { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .fila:not(.amplia) :global(.foto) { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .pantallas, .moviles { display: grid; gap: 1rem; }
+  .pantallas { min-width: 0; margin-top: 0.5rem; }
+  .moviles { grid-auto-flow: column; grid-auto-columns: 66vw; overflow-x: auto; overscroll-behavior-x: contain; }
   @media (min-width: 48rem) {
-    .fila { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 13.75rem; gap: 2.5rem; align-items: start; }
+    .fila { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) clamp(13.75rem, 24vw, 20rem); gap: 2.5rem; align-items: start; }
+
+    /* Los anchos siguen la proporción de cada captura, así todas acaban con la misma altura. */
+    .pantallas { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) calc(36.6% + 0.34rem); gap: 1.25rem; margin-block: 0.5rem 1rem; }
+    .moviles { grid-auto-columns: minmax(0, 1fr); gap: 1.25rem; overflow: visible; }
     .fila:hover h3 { font-stretch: 122%; }
   }
 </style>

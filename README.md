@@ -23,3 +23,7 @@ Vercel detecta Astro y aplica las cabeceras de seguridad de `vercel.json`. Con u
 `redireccion-github-pages/` contiene la página que lleva de la dirección antigua a la nueva.
 
 Las tipografías Anybody y Hanken Grotesk tienen licencia SIL OFL; está junto a ellas en `src/assets/fuentes/`.
+
+## Currículum
+
+El PDF que enlaza la web es `public/denis-diaz-cv.pdf`. Sale de `cv/curriculum.html`: cambia ahí los textos, ábrelo en Chrome e imprímelo en PDF, en A4, sin márgenes y con gráficos de fondo.
