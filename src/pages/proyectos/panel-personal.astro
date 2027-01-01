@@ -1,0 +1,39 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const data = (await getEntry('proyectos', 'panel-personal'))?.data;
+if (data?.tipo !== 'propio') throw new Error('Falta el proyecto panel-personal');
+const alta = (c: { src: ImageMetadata }) => c.src.height > c.src.width;
+const ordenador = [data.portada, ...data.capturas.filter((c) => !alta(c))];
+const movil = data.capturas.filter(alta);
+const compartir = (await getImage({ src: data.portada.src, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg' })).src;
+---
+<Base titulo={`${data.titulo} | Denis Díaz`} descripcion={data.resumen} imagen={compartir}>
+  <article class="ancho pt-32 lg:pt-40">
+    <h1>{data.titulo}</h1>
+    <p class="mt-6 max-w-[40rem] text-xl">{data.estado && <strong>{data.estado}. </strong>}{data.resumen}</p>
+    <p class="mt-2 text-suave">{data.tecnologias.join(', ')}. Los datos de las pantallas son inventados.</p>
+
+    <h2>En el ordenador</h2>
+    <div class="grid gap-6">
+      {ordenador.map((c, i) => <Picture src={c.src} alt={c.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1600, 2000]} sizes="(max-width: 84rem) 94vw, 1312px" loading={i ? 'lazy' : 'eager'} {...(!i && { fetchpriority: 'high' as const })} class="foto" />)}
+    </div>
+
+    <h2>En el móvil</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {movil.map((c) => <Picture src={c.src} alt={c.alt} formats={['avif']} fallbackFormat="webp" widths={[360, 600, 900]} sizes="(max-width: 40rem) 92vw, (max-width: 64rem) 46vw, 310px" loading="lazy" class="foto" />)}
+    </div>
+
+    <nav aria-label="Más proyectos" class="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-linea py-10 lg:mt-36">
+      <a class="enlace text-xl" href="/#proyects">Ver todos los proyectos</a>
+      <a class="accion" href="/#contacto">Escríbeme</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2.6rem, 9vw, 8rem); font-stretch: 130%; line-height: 0.95; }
+  h2 { margin: 4rem 0 1.5rem; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+</style>

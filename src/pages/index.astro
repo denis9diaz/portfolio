@@ -12,7 +12,7 @@ const todos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b
 const clientes = todos.filter((p) => p.data.tipo === 'cliente');
 const propios = todos.filter((p) => p.data.tipo === 'propio');
 ---
-<Base titulo="Denis Díaz, juegos y webs para marcas" descripcion="Desarrollador web en Madrid. Hago juegos con pulsador, ruletas de premios y controles de acceso que se han usado en eventos de Sprinter, Correos, Carrefour y La Séptima.">
+<Base titulo="Denis Díaz, juegos y webs para marcas" descripcion="Desarrollador web en Madrid. Hago juegos con pulsador, ruletas de premios y controles de acceso que se han usado en eventos de Sprinter, Correos, Carrefour y LA SÉPTIMA.">
   <Portada />
 
   <section id="proyects" aria-labelledby="clientes" class="ancho pt-24 lg:pt-32">
@@ -57,7 +57,7 @@ const propios = todos.filter((p) => p.data.tipo === 'propio');
       <p role="status" data-copiado></p>
     </div>
     <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-2 border-t border-linea pt-6">
-      {[['LinkedIn', persona.linkedin], ['GitHub', persona.github], ['Currículum en PDF', persona.cv]].map(([texto, url]) => (
+      {[['LinkedIn', persona.linkedin], ['GitHub', persona.github], ['Currículum', persona.cv]].map(([texto, url]) => (
         <li><a class="enlace inline-block" href={url} target="_blank" rel="noopener noreferrer">{texto}<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
       ))}
     </ul>

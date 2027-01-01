@@ -2,7 +2,7 @@
 tipo: cliente
 orden: 4
 titulo: Acceso QR
-cliente: La Séptima
+cliente: LA SÉPTIMA
 atraves: Medeland Events
 mostrarMarca: true
 resumen: La entrada de un evento, del formulario a la puerta. El invitado se registra, recibe un QR por correo y el equipo lo valida con el móvil.

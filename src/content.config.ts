@@ -32,7 +32,7 @@ const proyectos = defineCollection({
         ...comun,
         tipo: z.literal('propio'),
         estado: z.string().optional(),
-        /** Pantallas de móvil. Si las hay, la fila las enseña en grande junto a la portada. */
+        /** Pantallas de la aplicación. Si las hay, el proyecto tiene una página que las enseña en grande. */
         capturas: z.array(foto).default([]),
         enlaces: z.array(z.object({ texto: z.string(), url: z.url() })).default([]),
       }),
