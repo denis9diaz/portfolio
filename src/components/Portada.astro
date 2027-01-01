@@ -1,0 +1,110 @@
+---
+import { Picture } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import pulsador from '../assets/pulsador.webp';
+import hundido from '../assets/pulsador-hundido.webp';
+
+const pulsado = await getImage({ src: hundido, width: 900, format: 'webp' });
+---
+<section class="portada" data-juego data-estado="reposo" aria-labelledby="titular">
+  <div class="escenario">
+    <span class="letra" aria-hidden="true">D</span>
+
+    <div class="marcador">
+      <p class="crono" aria-hidden="true" data-crono><i>0</i><b>,</b><i>0</i><i>0</i></p>
+      <p class="frase" data-frase></p>
+    </div>
+
+    <div class="objeto">
+      <Picture src={pulsador} formats={['avif']} fallbackFormat="webp" widths={[480, 700, 900, 1200]} sizes="(max-aspect-ratio: 1/1) 96vw, 74vh" alt="" loading="eager" fetchpriority="high" class="fija" data-hundido={pulsado.src} />
+      <canvas data-escena aria-hidden="true"></canvas>
+      <button type="button" data-pulsador aria-describedby="pista"><span class="sr-only" data-nombre>Pulsador. Empezar a contar</span></button>
+    </div>
+  </div>
+
+  <div class="datos ancho">
+    <h1 id="titular">Juegos y webs que funcionan el día del evento</h1>
+    <p id="pista" class="pista">Púlsalo, cuenta siete segundos y vuelve a pulsar.</p>
+    <div class="quien">
+      <p>Soy Denis Díaz, desarrollador web en Madrid. Hago juegos y aplicaciones que se usan en eventos de marcas conocidas.</p>
+      <a href="#proyects" class="accion">Ver los proyectos</a>
+    </div>
+  </div>
+
+  <div class="despues ancho" data-despues hidden>
+    <button type="button" class="accion" data-otra>Jugar otra vez</button>
+    <a href="/proyectos/sprinter-counter/" class="enlace">Ver el juego real, para Sprinter</a>
+    <button type="button" class="enlace" data-salir>Volver al inicio</button>
+  </div>
+  <p class="sr-only" role="status" data-anuncio></p>
+</section>
+
+<script>import '../scripts/juego';</script>
+
+<style>
+  .portada {
+    --lado: min(74svh, 62vw);
+    position: relative; isolation: isolate; display: grid; align-items: end;
+    min-height: max(100svh, 36rem); padding-bottom: clamp(1.5rem, 4svh, 3rem); overflow: clip;
+    background: linear-gradient(var(--fondo-alto), var(--fondo) 75%);
+  }
+  .escenario { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; }
+  .escenario > * { grid-area: 1 / 1; }
+
+  .letra, .crono { font-family: var(--font-titular); font-weight: 860; line-height: 0.7; user-select: none; }
+  .letra {
+    translate: 0 -5svh; font-size: min(76svh, 62vw); font-stretch: 150%; color: var(--letra);
+    transition: font-stretch 0.45s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.25s 0.15s, scale 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .marcador { align-self: start; z-index: 1; display: grid; justify-items: center; gap: clamp(1rem, 3svh, 2rem); margin-top: clamp(6rem, 15svh, 9rem); text-align: center; pointer-events: none; }
+  .crono {
+    display: flex; margin-bottom: 0.14em; font-size: min(42svh, 31vw); font-stretch: 50%; opacity: 0; scale: 0.5 1;
+    transition: font-stretch 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), scale 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.15s;
+  }
+  .crono i { width: 0.84em; font-style: normal; font-feature-settings: 'tnum'; text-align: center; }
+  .crono b { width: 0.32em; font-weight: inherit; }
+  .frase { min-height: 1.3em; padding-inline: 1.25rem; font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 560; line-height: 1.25; opacity: 0; }
+
+  .objeto { position: relative; width: var(--lado); aspect-ratio: 1; translate: 0 -5svh; filter: brightness(var(--luz)); transition: translate 0.5s cubic-bezier(0.3, 1, 0.3, 1), scale 0.5s cubic-bezier(0.3, 1, 0.3, 1); }
+  .objeto :global(.fija), .objeto canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .objeto canvas { visibility: hidden; }
+  .portada[data-3d] canvas { visibility: visible; }
+  .portada[data-3d] :global(.fija) { visibility: hidden; }
+  .objeto button { position: absolute; left: 23%; top: 26%; width: 55%; height: 50%; border-radius: 50%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .objeto button:focus-visible { outline: 4px solid var(--tinta); outline-offset: 2px; border-radius: 50%; box-shadow: 0 0 0 10px var(--fondo); background: none; }
+
+  .datos { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1.5rem 3rem; transition: opacity 0.2s, visibility 0.2s; }
+  h1 { max-width: 13em; font-size: clamp(1.7rem, 2.7vw, 2.6rem); font-stretch: 108%; }
+  .pista { max-width: 15em; text-align: center; font-size: 1rem; line-height: 1.35; color: var(--suave); }
+  html:not(.js) .pista { visibility: hidden; }
+  .quien { justify-self: end; display: grid; gap: 1.1rem; justify-items: start; max-width: 25rem; font-size: 1rem; line-height: 1.45; }
+  .datos, .despues { grid-area: 1 / 1; }
+  .despues { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 2rem; }
+  .despues[hidden] { display: none; }
+
+  .portada:not([data-estado='reposo']) {
+    .letra { font-stretch: 50%; opacity: 0; scale: 0.5 1; }
+    .crono { font-stretch: 112%; opacity: 1; scale: 1; }
+    .frase { opacity: 1; }
+    .objeto { translate: 0 22svh; scale: 0.66; }
+    .datos { opacity: 0; visibility: hidden; }
+  }
+  /* El tiempo escondido: cada cifra se aplasta hasta ser una raya. */
+  .portada[data-estado='oculto'] .crono i { animation: aplastar 0.32s cubic-bezier(0.7, 0, 0.2, 1); }
+  @keyframes aplastar { from { scale: 1 7; } }
+
+  @media (max-width: 60rem), (max-aspect-ratio: 1/1) {
+    .datos { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+    .pista { order: -1; max-width: none; text-align: left; }
+    .quien { justify-self: start; max-width: 34rem; gap: 1rem; }
+    h1 { font-size: clamp(1.75rem, 7.4vw, 3rem); max-width: 12em; }
+    .escenario { bottom: 15rem; }
+    .letra { translate: none; font-size: min(56svh, 82vw); }
+    .objeto { --lado: min(58svh, 96vw); translate: none; }
+    .portada:not([data-estado='reposo']) .objeto { translate: 0 19svh; scale: 0.74; }
+  }
+  @media (max-height: 34rem) and (min-aspect-ratio: 1/1) {
+    .quien p { display: none; }
+  }
+</style>
